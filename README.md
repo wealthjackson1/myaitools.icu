@@ -45,22 +45,13 @@
 
 这一节解决**动手之前**的问题——方法跟谁学、工具用哪个、渠道去哪找。看完再往下走，用具体模块做判断。
 
-### 信息源：先挑 3–5 个长期跟
-
-| 信息源 | 类型 | 适合谁 |
-|---|---|---|
-| 机器之心 | AI 行业媒体 | 想第一时间知道模型、产品与融资动态 |
-| 晚点 LatePost | 商业深度报道 | 想看公司怎么赚钱、业务怎么落地 |
-| 硅星人 | 科技观察 | 想看硅谷与国内 AI 产品的一线体验 |
-| 出门问问 CEO 李志飞 | 创业者视角 | 想看 AI 创业与商业化的一手判断 |
-
-以上信息源已整理成一份清单，可在**松鼠快看**中一键批量关注（请 PC 端打开）：[点击进入查看](https://songshukuaikan.com/group/share/YyVdukmtoRDWtdfL7gVgCQ)
+机器之心、晚点 LatePost、硅星人、出门问问 CEO 李志飞等优质信息源，已整理成一份清单，可在**松鼠快看**中一键批量关注（请 PC 端打开）：[点击进入查看](https://songshukuaikan.com/group/share/YyVdukmtoRDWtdfL7gVgCQ)
 
 ### 常用入口
 
 | 入口 | 地址 | 用途 |
 |---|---|---|
-| Kimi（月之暗面） | [kimi.moonshot.cn](https://kimi.moonshot.cn/) | 长文本阅读与资料整理 |
+| 主站 myaitools.icu | [myaitools.icu](https://myaitools.icu/) | AI 工具、行业情报、选品判定与副业榜单一站式入口 |
 | AI 工具库 | [/ai-tools](https://myaitools.icu/ai-tools) | 1517 个工具，按「今天要干什么」找 |
 | AI 副业搞钱榜 | [/hot/](https://myaitools.icu/hot/) | 看位置不看热闹，判断哪条赛道在动 |
 
