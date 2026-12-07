@@ -15,7 +15,7 @@
 公开数据、逐条可溯源、无需注册直接看。<br/>
 目标只有一个：把「刷到一条信息」到「今天动手做哪件事」压缩到一次点击。</p>
 
-<p><a href="https://myaitools.icu/"><b>→ 立即打开</b></a>　·　<a href="#all-features">全部功能</a>　·　<a href="https://myaitools.icu/static/shots/index.html">截图墙</a>　·　<a href="#why-star">为什么值得 Star</a>　·　<a href="#faq">常见疑问</a></p>
+<p><a href="https://myaitools.icu/"><b>→ 立即打开</b></a>　·　<a href="#all-features">全部功能</a>　·　<a href="#money-guide">副业资讯</a>　·　<a href="https://myaitools.icu/static/shots/index.html">截图墙</a>　·　<a href="#why-star">为什么值得 Star</a>　·　<a href="#faq">常见疑问</a></p>
 
 </div>
 
@@ -34,6 +34,43 @@
 - **热搜先过判定**：赛事、时政、人物不会被包装成商品；
 - **结论必须带出处**：原始数值、来源链接、判定理由、覆盖率，一个不少；
 - **时间维度看持续性**：日 / 周 / 月 / 年，附「在榜几天」，区分真需求和一次性新闻。
+
+---
+
+<a id="money-guide"></a>
+
+## AI 副业赚钱资讯合集：先补齐信息源，再决定做什么
+
+> 原 `aimoney.fun` 的内容已并入这里。目标没变：全网搜集 AI 副业赚钱的方法、工具、平台与渠道，在 AI 时代打破信息茧房，把「工作之余多一份收入」拆成能执行的路径。
+
+这一节解决**动手之前**的问题——方法跟谁学、工具用哪个、渠道去哪找。看完再往下走，用具体模块做判断。
+
+### 信息源：先挑 3–5 个长期跟
+
+| 信息源 | 类型 | 适合谁 |
+|---|---|---|
+| 机器之心 | AI 行业媒体 | 想第一时间知道模型、产品与融资动态 |
+| 晚点 LatePost | 商业深度报道 | 想看公司怎么赚钱、业务怎么落地 |
+| 硅星人 | 科技观察 | 想看硅谷与国内 AI 产品的一线体验 |
+| 出门问问 CEO 李志飞 | 创业者视角 | 想看 AI 创业与商业化的一手判断 |
+
+以上信息源已整理成一份清单，可在**松鼠快看**中一键批量关注（请 PC 端打开）：[点击进入查看](https://songshukuaikan.com/group/share/YyVdukmtoRDWtdfL7gVgCQ)
+
+### 常用入口
+
+| 入口 | 地址 | 用途 |
+|---|---|---|
+| Kimi（月之暗面） | [kimi.moonshot.cn](https://kimi.moonshot.cn/) | 长文本阅读与资料整理 |
+| AI 工具库 | [/ai-tools](https://myaitools.icu/ai-tools) | 1517 个工具，按「今天要干什么」找 |
+| AI 副业搞钱榜 | [/hot/](https://myaitools.icu/hot/) | 看位置不看热闹，判断哪条赛道在动 |
+
+### 从「看到信息」到「今天动手」
+
+1. **看别人怎么赚**：[/hot/](https://myaitools.icu/hot/) 副业榜，按位置而非热度排序；
+2. **判断今天做哪条**：[/trends](https://myaitools.icu/trends) 三层判定，配合 [/pulse](https://myaitools.icu/pulse) 行业每日情报；
+3. **算清能不能赚钱**：[blue.myaitools.icu](https://blue.myaitools.icu/) 115 条蓝海赛道的成本、净利率与建议价。
+
+> 欢迎贡献真实有效的 AI 赚钱案例：自媒体视频、文章、网站、博客、推文、公众号、外贸都行，带上链接开 Issue。
 
 ---
 
