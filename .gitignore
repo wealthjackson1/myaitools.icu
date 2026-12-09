@@ -14,3 +14,8 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+
+# AI 工具库静态版的数据快照要一起提交（上面 data/ 规则是给主站本地缓存用的）
+!ai-tools/data/
+!ai-tools/data/**
+

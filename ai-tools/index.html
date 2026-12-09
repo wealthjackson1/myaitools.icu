@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- 开源版：纯静态，无后端依赖；数据见 data/ai-tools.json -->
+<title>AI 精品库 · 1400+ 个能直接上手的 AI 工具 | AI时代IT技术|外贸|自媒体|副业搞钱等一站式解决</title>
+<meta name="description" content="按「今天要干什么」排队的 AI 工具库：对话、写作、图像、视频、办公、编程、智能体一次找齐，全部直达官网。" />
+<meta name="robots" content="index,follow" />
+<link rel="stylesheet" href="assets/styles.css?v=21" />
+<link rel="stylesheet" href="assets/shell.css?v=19" />
+<style>
+  :root{
+    --bg:#070a0f; --card:#0e131c; --card2:#121a25; --line:#1d2836;
+    --ink:#e9eff8; --sub:#9bb0c9; --mute:#6b7d92;
+    --a1:#0e7490; --a2:#4f46e5; --a3:#fbbf24;
+    --r:14px;
+  }
+  body.tools-page{background:
+    radial-gradient(1100px 480px at 82% -8%, rgba(79,70,229,.22), transparent 60%),
+    radial-gradient(900px 420px at -6% 4%, rgba(14,116,144,.14), transparent 55%),
+    linear-gradient(180deg,#070a0f 0%,#090d14 100%); color:var(--ink)}
+  .t-wrap{max-width:1560px; margin:0 auto; padding:14px 20px 56px}
+  .t-main{flex:1; min-width:0}
+
+  .t-hero{background:linear-gradient(135deg,rgba(79,70,229,.14),rgba(14,116,144,.06));
+    border:1px solid var(--line); border-radius:18px; padding:16px 20px 14px; position:relative; overflow:hidden}
+  .t-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(14,116,144,.22),transparent 70%)}
+  .t-hero-top{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+  .t-hero-top .h{min-width:0; flex:1 1 320px}
+  .t-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10.5px; letter-spacing:1.7px; color:#5eead4; font-weight:800;
+    padding:4px 11px;border-radius:999px;background:rgba(14,116,144,.14);border:1px solid rgba(14,116,144,.35)}
+  .t-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:#5eead4;box-shadow:0 0 9px #5eead4}
+  .t-title{font-size:27px; font-weight:900; margin:9px 0 0; letter-spacing:.2px; line-height:1.25}
+  .t-title em{font-style:normal;background:linear-gradient(90deg,#5eead4,#a78bfa 70%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 24px rgba(94,234,212,.18)}
+  .t-tail{display:block;font-size:12px;font-weight:500;color:var(--mute);margin:7px 0 0;letter-spacing:.2px}
+  .t-lead{color:var(--mute); font-size:12px; max-width:100%; line-height:1.75; margin:11px 0 0;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .t-stats{display:flex; gap:8px; flex-wrap:wrap; margin:0; flex:0 0 auto}
+  .t-stat{background:rgba(7,10,15,.55); border:1px solid var(--line); border-radius:10px; padding:6px 11px; font-size:11.5px; color:var(--sub); white-space:nowrap}
+  .t-stat b{color:var(--ink); font-size:14px; margin-right:4px}
+  /* 核心指标：工具总数单独放大，与其余次要数字拉开层次 */
+  .t-stat:first-child{background:linear-gradient(135deg,rgba(14,116,144,.24),rgba(79,70,229,.18));
+    border-color:rgba(94,234,212,.48);padding:8px 14px;box-shadow:inset 0 0 22px rgba(14,116,144,.12)}
+  .t-stat:first-child b{font-size:25px;color:#5eead4;margin-right:5px;letter-spacing:-.5px;line-height:1}
+  .t-stat:not(:first-child) b{font-size:13px;color:var(--sub)}
+  .t-stat.t-stat-feature{background:linear-gradient(135deg,rgba(14,116,144,.24),rgba(79,70,229,.18));border-color:rgba(94,234,212,.48)}
+  .t-stat.t-stat-feature b{font-size:15px;color:#5eead4}
+  .t-search{display:flex; gap:9px; margin-top:13px}
+  .t-search input{flex:1; background:rgba(7,10,15,.78); border:1px solid #26384a; border-radius:11px;
+    padding:13px 16px; color:var(--ink); font-size:13.5px; font-family:inherit; outline:none; transition:.16s}
+  .t-search input::placeholder{color:var(--mute)}
+  .t-search input:focus{border-color:#5eead4;box-shadow:0 0 0 3px rgba(14,116,144,.22)}
+  .t-search .go{background:linear-gradient(135deg,#0e7490,#4f46e5); color:#fff; border:0; border-radius:11px;
+    padding:0 22px; font-weight:800; font-size:13px; cursor:pointer; font-family:inherit; white-space:nowrap;
+    box-shadow:0 6px 18px rgba(79,70,229,.32);transition:.16s}
+  .t-search .go:hover{filter:brightness(1.14);transform:translateY(-1px)}
+
+  /* 功能模块：作为主入口重点突显；选中后展开子模块 */
+  .t-filters{display:flex; flex-direction:column; align-items:stretch; gap:10px; margin-top:13px; padding:12px 0 3px; border-top:1px solid var(--line)}
+  .t-modules{margin-top:0; padding:12px 13px 11px; border-radius:14px;
+    border:1px solid rgba(94,234,212,.28);
+    background:linear-gradient(135deg,rgba(14,116,144,.16),rgba(79,70,229,.1))}
+  .t-mod-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .t-mod-k{font-size:12px; font-weight:900; letter-spacing:.14em; color:#5eead4}
+  .t-mod-tip{font-size:10.5px; color:var(--mute)}
+  .t-chips{display:flex; gap:7px; flex-wrap:wrap; align-items:center}
+  .t-chips::before{content:"快捷";font-size:10px;font-weight:800;letter-spacing:1px;color:var(--mute);margin-right:2px}
+  .chip{border:1px solid var(--line); background:var(--card); color:var(--sub); border-radius:999px;
+    padding:6px 12px; font-size:11.5px; cursor:pointer; font-family:inherit; transition:.14s; flex:0 0 auto}
+  .chip:hover{color:var(--ink); border-color:var(--a1)}
+  .chip.on{background:rgba(14,116,144,.16); color:#5eead4; border-color:rgba(94,234,212,.5);font-weight:700}
+  .chip[data-f="pick"]{color:#fcd34d;border-color:rgba(251,191,36,.32)}
+  .chip[data-f="free"]{color:#5eead4;border-color:rgba(94,234,212,.28)}
+  .t-catrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .t-cat{display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border-radius:999px; cursor:pointer;
+    color:var(--sub); font-size:12.5px; border:1px solid var(--line); background:rgba(7,10,15,.55); font-family:inherit; transition:.14s; flex:0 0 auto}
+  .t-cat:hover{color:var(--ink); border-color:rgba(94,234,212,.55); transform:translateY(-1px)}
+  .t-cat.on{background:linear-gradient(135deg,rgba(14,116,144,.42),rgba(79,70,229,.36)); color:#b9fff5; border-color:rgba(94,234,212,.85);
+    font-weight:800; box-shadow:0 0 0 1px rgba(94,234,212,.22) inset, 0 8px 22px rgba(14,116,144,.2)}
+  .t-cat i{font-style:normal; font-size:13px; opacity:.9}
+  .t-cat .c{font-size:10px; color:var(--mute); background:var(--card2); padding:2px 7px; border-radius:999px}
+  .t-cat.on .c{color:#5eead4; background:rgba(94,234,212,.14)}
+  .t-subrow{display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:11px; padding-top:10px;
+    border-top:1px dashed rgba(94,234,212,.24)}
+  .t-subrow[hidden]{display:none}
+  .t-subrow::before{content:"子模块"; font-size:10px; font-weight:800; letter-spacing:1px; color:#a78bfa; margin-right:2px}
+  .sub{border:1px solid rgba(167,139,250,.3); background:rgba(79,70,229,.1); color:#c4b5fd; border-radius:999px;
+    padding:5px 11px; font-size:11.5px; cursor:pointer; font-family:inherit; transition:.14s}
+  .sub:hover{color:#fff; border-color:#a78bfa}
+  .sub.on{background:linear-gradient(135deg,rgba(79,70,229,.5),rgba(14,116,144,.35)); color:#fff; border-color:#a78bfa; font-weight:700}
+  .sub .c{font-size:9.5px; opacity:.75; margin-left:4px}
+  .t-note{font-size:10px; color:var(--mute); margin:9px 0 0; line-height:1.6;opacity:.85}
+
+  .t-sec{margin-top:18px}
+  .t-sec-h{display:flex; align-items:baseline; gap:10px; margin-bottom:9px; flex-wrap:wrap}
+  .t-sec-h h2{font-size:15.5px; font-weight:800; margin:0; line-height:1.25; text-shadow:none}
+  .t-sec-h p{font-size:11px; color:var(--mute)}
+  /* 主编精选：网格铺满一行，不再横向滚动被截断 */
+  .t-strip{display:grid; grid-template-columns:repeat(auto-fill,minmax(212px,1fr)); gap:10px}
+  .pick{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    padding:12px 13px; transition:.16s; position:relative}
+  .pick:hover{transform:translateY(-2px); border-color:rgba(14,116,144,.5); box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .pick .nm{display:flex; align-items:center; gap:9px; font-weight:700; font-size:13.5px; cursor:pointer}
+  .pick .why{font-size:11.5px; color:var(--sub); margin-top:7px; line-height:1.6;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .pick .lk{font-size:11px; color:var(--a1); margin-top:8px; display:block}
+
+  .t-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:10px; margin-top:8px}
+  .tool{display:flex; gap:11px; background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    padding:13px 14px; transition:.15s; min-height:88px; position:relative;
+    content-visibility:auto; contain-intrinsic-size:auto 88px}
+  .tool:hover{border-color:rgba(14,116,144,.45); transform:translateY(-2px); background:var(--card2)}
+  .tool .av{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-weight:800; font-size:14px; color:#05201b}
+  .tool .bd{min-width:0; flex:1}
+  .tool .tt{font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:14px; cursor:pointer}
+  .tool .ds{font-size:11.5px; color:var(--sub); line-height:1.6; margin-top:3px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .tool .tg{display:flex; gap:5px; flex-wrap:wrap; margin-top:7px}
+  .tool .t{font-size:9.5px; padding:2px 7px; border-radius:999px; background:var(--card2); color:var(--mute); border:1px solid var(--line)}
+  .tool .t.cn{color:#fcd34d; border-color:rgba(251,191,36,.28)}
+  .tool .t.free{color:var(--a1); border-color:rgba(14,116,144,.28)}
+  .tool .t.api{color:#a5b0f5; border-color:rgba(79,70,229,.3)}
+  .tool .pk{position:absolute; top:9px; right:11px; font-size:10px; color:var(--a3)}
+
+  .t-empty{color:var(--mute); font-size:13px; padding:40px 0; text-align:center}
+  .t-backtop{position:fixed; right:22px; bottom:24px; z-index:60; background:var(--card2); border:1px solid var(--a1);
+    color:var(--a1); border-radius:999px; padding:10px 18px; font-size:12px; font-weight:700; cursor:pointer;
+    font-family:inherit; box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .t-backtop:hover{background:rgba(14,116,144,.16)}
+
+  @media(max-width:640px){ .t-wrap{padding:16px 14px 50px} .t-hero{padding:20px 18px} }
+  @media(max-width:640px){ .t-title{font-size:24px} .t-grid{grid-template-columns:1fr} }
+
+  /* ---- 版本差异：点「N 个工具」展开，列出本次更新有变化的工具 ---- */
+  .t-stat.t-stat-main{cursor:pointer; font-family:inherit; position:relative; padding-right:26px}
+  .t-stat.t-stat-main::after{content:"▾"; position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    color:#5eead4; font-size:11px; opacity:.8; transition:.16s; pointer-events:none}
+  .t-stat.t-stat-main:hover{border-color:#5eead4; box-shadow:0 0 0 3px rgba(94,234,212,.12), inset 0 0 22px rgba(14,116,144,.12)}
+  .t-stat.t-stat-main[aria-expanded="true"]::after{transform:translateY(-50%) rotate(180deg)}
+  .t-diff-badge{display:inline-flex; align-items:center; margin-left:6px; vertical-align:middle;
+    background:rgba(94,234,212,.16); border:1px solid rgba(94,234,212,.5); color:#5eead4;
+    border-radius:999px; padding:2px 8px; font-size:10px; font-weight:800; letter-spacing:.2px}
+  .t-diff-badge[hidden]{display:none}
+  .t-diff{margin-top:12px; border:1px solid rgba(94,234,212,.22); border-radius:14px;
+    background:linear-gradient(135deg,rgba(14,116,144,.1),rgba(79,70,229,.06)); padding:12px 14px 13px}
+  .t-diff[hidden]{display:none}
+  .t-diff-head{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; justify-content:space-between}
+  .t-diff-head h2{font-size:14px; font-weight:800; margin:0; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .t-diff-date{font-size:10px; font-weight:700; color:#5eead4; background:rgba(94,234,212,.12);
+    border:1px solid rgba(94,234,212,.3); border-radius:999px; padding:2px 8px; letter-spacing:.3px}
+  .t-diff-head p{font-size:11px; color:var(--sub); margin:5px 0 0; line-height:1.55}
+  .t-diff-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  .t-diff-sel, .t-diff-x{background:rgba(7,10,15,.7); border:1px solid var(--line); color:var(--sub);
+    border-radius:9px; padding:6px 10px; font-size:11px; font-family:inherit; cursor:pointer}
+  .t-diff-sel:hover, .t-diff-x:hover{color:var(--ink); border-color:rgba(94,234,212,.5)}
+  .t-diff-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 8px; padding-top:10px;
+    border-top:1px dashed rgba(94,234,212,.2)}
+  .t-diff-tab{border:1px solid var(--line); background:var(--card); color:var(--sub); border-radius:999px;
+    padding:5px 11px; font-size:11px; cursor:pointer; font-family:inherit}
+  .t-diff-tab b{margin-left:5px; font-size:10px; opacity:.85}
+  .t-diff-tab:hover{color:var(--ink)}
+  .t-diff-tab.on{background:rgba(14,116,144,.2); color:#b9fff5; border-color:rgba(94,234,212,.6); font-weight:800}
+  .t-diff-tab[data-k="added"].on{color:#86efac; border-color:rgba(134,239,172,.55)}
+  .t-diff-tab[data-k="changed"].on{color:#fcd34d; border-color:rgba(251,191,36,.5)}
+  .t-diff-tab[data-k="removed"].on{color:#fca5a5; border-color:rgba(252,165,165,.45)}
+  .t-diff-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:8px}
+  .di{display:flex; gap:10px; align-items:center; background:var(--card); border:1px solid var(--line);
+    border-radius:10px; padding:9px 12px; position:relative}
+  .di:hover{border-color:rgba(94,234,212,.5); background:var(--card2)}
+  .di .av{width:26px;height:26px;flex:0 0 26px;border-radius:8px;font-size:11px;
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#05201b}
+  .di-main{min-width:0; flex:1; display:flex; flex-direction:column; gap:3px}
+  .di-title{display:flex; gap:8px; align-items:center; flex-wrap:wrap; min-width:0}
+  .di-nm{font-size:12.5px; font-weight:700; color:var(--ink); text-decoration:none; min-width:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .di-nm:hover{color:#5eead4; text-decoration:underline}
+  .di-meta{font-size:10px; color:var(--mute); display:flex; gap:5px; flex-wrap:wrap; align-items:center}
+  .di-cat{color:#a78bfa; background:rgba(79,70,229,.14); border-radius:999px; padding:1px 7px}
+  .di-chg{color:#fcd34d; background:rgba(251,191,36,.12); border-radius:999px; padding:1px 7px}
+  .di-dsrow{display:flex; gap:10px; align-items:center; justify-content:space-between; min-width:0}
+  .di-ds{font-size:10.5px; color:var(--sub); line-height:1.5; min-width:0;
+    display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+  .di-links{flex:0 0 auto; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+  .di-links a, .di-links button{font-size:10.5px; color:#5eead4; background:none; border:0; padding:0;
+    cursor:pointer; font-family:inherit; text-decoration:none}
+  .di-links a:hover, .di-links button:hover{text-decoration:underline}
+  .di-links .loc{color:var(--mute)}
+  .di.removed{opacity:.72}
+  .di.removed .di-nm{color:var(--sub)}
+  .t-diff-empty{color:var(--mute); font-size:12px; padding:14px 2px}
+  .t-diff-tip{font-size:10px; color:var(--mute); margin:10px 0 0; line-height:1.55; opacity:.85}
+  @media(max-width:640px){
+    .t-diff-grid{grid-template-columns:1fr}
+    .di-dsrow{flex-direction:column; align-items:flex-start; gap:4px}
+  }
+</style>
+<script>try{var t=localStorage.getItem("myt_theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="assets/theme.css?v=7" />
+</head>
+<body class="tools-page">
+<div class="t-wrap">
+  <main class="t-main">
+    <section class="t-hero">
+      <div class="t-hero-top">
+        <div class="h">
+          <div class="t-kicker">AI TOOLBOX · 按场景排队</div>
+          <h1 class="t-title">今天要干的活，<em>这里都有工具</em><span class="t-tail">提供一站式 AI 工具解决方案，每天更新</span></h1>
+        </div>
+        <div class="t-stats">
+          <a class="t-stat t-stat-feature" href="https://myaitools.icu/painpoints" data-external="1" title="每日更新的 360行零成本变现方案" style="text-decoration:none"><b>🎯</b>360行零成本变现</a>
+          <button class="t-stat t-stat-main" id="statTotal" type="button" aria-expanded="false"
+                  title="查看本次更新新增 / 变化的工具"><b id="st-total">—</b>个工具<span class="t-diff-badge" id="diffBadge" hidden></span></button>
+          <div class="t-stat"><b id="st-cats">—</b>个场景分类</div>
+          <div class="t-stat"><b id="st-pick">—</b>个主编精选</div>
+          <div class="t-stat">更新于 <b id="st-updated">—</b></div>
+        </div>
+      </div>
+      <p class="t-lead">不是又一个堆链接的导航站。1400+ 个工具按「写文案 / 做图 / 剪片 / 写代码 / 搭机器人」重新归过类，每个都标了免费、国产、有没有 API——点开就是官网，不用再翻三四个中转页。</p>
+      <div class="t-search">
+        <input id="q" type="search" placeholder="搜工具名 / 场景 / 关键词，例如：去背景、写周报、数字人、PPT" autocomplete="off" />
+        <button class="go" id="lucky" type="button">随便逛一个</button>
+      </div>
+      <div class="t-filters">
+        <div class="t-modules">
+          <div class="t-mod-h">
+            <span class="t-mod-k">功能模块</span>
+            <span class="t-mod-tip">先选模块，再选子模块，快速缩小到具体功能</span>
+          </div>
+          <div class="t-catrow" id="catrow" aria-label="按场景筛选"></div>
+          <div class="t-subrow" id="subrow" hidden></div>
+        </div>
+        <div class="t-chips" id="chips">
+          <button class="chip on" data-f="all">全部</button>
+          <button class="chip" data-f="pick">主编精选</button>
+          <button class="chip" data-f="free">免费 / 开源</button>
+          <button class="chip" data-f="cn">国产</button>
+          <button class="chip" data-f="intl">海外</button>
+          <button class="chip" data-f="api">有 API</button>
+        </div>
+      </div>
+      <p class="t-note">链接只指向工具官方入口，去掉了推广参数与中转页；排序按「使用频次 + 上手难度」人工调过，不是热度榜。</p>
+    </section>
+
+    <!-- 工具库更新后：显示本次有差异的工具，每条可点击跳转 -->
+    <section class="t-diff" id="diffSec" hidden aria-label="本次更新差异">
+      <div class="t-diff-head">
+        <div>
+          <h2>本次更新差异 <span class="t-diff-date" id="diffDate">—</span></h2>
+          <p id="diffSummary">正在读取差异数据…</p>
+        </div>
+        <div class="t-diff-actions">
+          <select class="t-diff-sel" id="diffHistory" aria-label="选择往期更新"></select>
+          <button class="t-diff-x" id="diffClose" type="button">收起 ×</button>
+        </div>
+      </div>
+      <div class="t-diff-tabs" id="diffTabs"></div>
+      <div class="t-diff-grid" id="diffGrid"></div>
+      <p class="t-diff-tip">差异在每次工具库重建时自动计算；点工具名或「打开官网 ↗」直接跳转，「站内定位」会在下方全量清单里筛出该工具。</p>
+    </section>
+
+    <section class="t-sec" id="pickSec">
+      <div class="t-sec-h"><h2>主编精选</h2><p>我自己高频在用的，附一句为什么（完整清单点上方「主编精选」标签）</p></div>
+      <div class="t-strip" id="picks"></div>
+    </section>
+
+    <section class="t-sec">
+      <div class="t-sec-h"><h2 id="listTitle">全部工具</h2><p id="listCount"></p></div>
+      <div class="t-grid" id="grid"></div>
+      <div class="t-empty" id="empty" style="display:none">没找到，换个词试试。</div>
+      <button class="t-backtop" id="backtop" type="button" title="回到顶部" style="display:none">↑ 回到顶部</button>
+    </section>
+  </main>
+</div>
+
+<script>
+const state = { cat: "all", sub: "all", filter: "all", q: "" };
+/* 口语词 → 站内实际写法，避免搜"去背景"漏掉"背景移除" */
+const SYN = {
+  "去背景": ["背景", "抠图"], "抠图": ["背景", "去背景"],
+  "ppt": ["幻灯片", "演示"], "幻灯片": ["ppt", "演示"],
+  "写周报": ["文档", "写作"], "配音": ["语音", "tts", "克隆"],
+  "字幕": ["转写", "字幕", "听写"], "数字人": ["数字人", "口播"],
+  "海报": ["设计", "海报"], "简历": ["招聘", "简历"],
+};
+let DATA = null;
+/* 工具库版本差异（data/ai-tools-diff.json，每次重建时由服务端生成） */
+let DIFF = null;
+const diffState = { idx: 0, kind: "added" };
+const DIFF_KINDS = [
+  { k: "added", label: "＋ 新增" },
+  { k: "changed", label: "✎ 有变更" },
+  { k: "removed", label: "－ 下架" },
+];
+
+/* 每个模块下的功能子模块：按工具名称/简介/推荐语做关键词归类，可重叠 */
+const SUBS = {
+  chat: [
+    {id:"doc", name:"长文档/阅读", kw:["长文","pdf","文档","阅读","总结","摘要"]},
+    {id:"multi", name:"多模态", kw:["图像","图片","视觉","语音","多模态","视频"]},
+    {id:"web", name:"搜索/联网", kw:["搜索","联网","检索","实时"]},
+    {id:"chat", name:"通用对话", kw:["对话","聊天","问答","助手"]},
+    {id:"role", name:"角色/陪伴", kw:["角色","陪伴","情感","女友","虚拟"]}
+  ],
+  write: [
+    {id:"social", name:"公众号/小红书", kw:["公众号","小红书","文案","标题","种草","营销","广告"]},
+    {id:"novel", name:"小说/故事", kw:["小说","故事","剧情","网文","剧本"]},
+    {id:"paper", name:"论文/学术", kw:["论文","学术","文献","查重","降重","期刊"]},
+    {id:"script", name:"短视频/脚本", kw:["脚本","短视频","口播","分镜"]},
+    {id:"polish", name:"改写/润色", kw:["改写","润色","校对","语法","摘要","扩写"]},
+    {id:"work", name:"职场/公文", kw:["简历","求职","周报","邮件","公文","报告"]}
+  ],
+  image: [
+    {id:"t2i", name:"文生图", kw:["文生图","文本生成图像","绘画","生成图片","ai绘画","出图","作图"]},
+    {id:"cut", name:"抠图/消除", kw:["抠图","去背景","背景移除","消除","移除"]},
+    {id:"upscale", name:"修复/放大", kw:["修复","放大","超分","画质","清晰","增强"]},
+    {id:"poster", name:"海报/设计", kw:["海报","设计","模板","排版","电商","主图"]},
+    {id:"portrait", name:"头像/写真", kw:["头像","写真","证件照","换脸","人像","照片"]},
+    {id:"i2i", name:"图生图/风格", kw:["图生图","风格","转换","重绘","参考图"]}
+  ],
+  video: [
+    {id:"t2v", name:"文生视频", kw:["文生视频","文本生成视频","生成视频","视频生成"]},
+    {id:"edit", name:"剪辑/字幕", kw:["剪辑","后期","字幕","视频编辑","裁剪"]},
+    {id:"avatar", name:"数字人/口播", kw:["数字人","口播","虚拟主播","分身","虚拟人"]},
+    {id:"drama", name:"短剧/影视", kw:["短剧","影视","剧情","分镜","电影"]},
+    {id:"dub", name:"翻译/配音", kw:["翻译","配音","多语言","唇形"]},
+    {id:"ad", name:"广告/电商视频", kw:["广告","投放","营销","商品视频","带货"]}
+  ],
+  audio: [
+    {id:"tts", name:"配音/TTS", kw:["文本转语音","tts","配音","语音合成","朗读","语音生成"]},
+    {id:"music", name:"音乐/歌声", kw:["音乐","歌声","作曲","编曲","旋律","伴奏"]},
+    {id:"clone", name:"声音克隆", kw:["克隆","音色","声音复刻","复刻"]},
+    {id:"repair", name:"降噪/修复", kw:["降噪","噪音","修复","清洗","增强","平衡"]},
+    {id:"asr", name:"转录/识别", kw:["转录","识别","听写","字幕","语音转文字","转写"]}
+  ],
+  office: [
+    {id:"ppt", name:"PPT/演示", kw:["ppt","幻灯片","演示","演示稿"]},
+    {id:"doc", name:"文档/PDF", kw:["文档","pdf","word","阅读","总结","写作"]},
+    {id:"sheet", name:"表格/图表", kw:["表格","excel","数据","图表","报表","可视化"]},
+    {id:"meeting", name:"会议/纪要", kw:["会议","纪要","录音","转写","访谈"]},
+    {id:"mail", name:"邮件/协作", kw:["邮件","协作","日程","笔记","待办"]}
+  ],
+  code: [
+    {id:"ide", name:"代码编辑/IDE", kw:["编辑器","ide","代码编辑","编程环境"]},
+    {id:"gen", name:"代码生成/补全", kw:["代码生成","补全","编程助手","copilot","代码助手"]},
+    {id:"lowcode", name:"低代码/工作流", kw:["低代码","工作流","自动化","搭建","无代码"]},
+    {id:"api", name:"API/模型平台", kw:["api","模型","接口","sdk","平台"]},
+    {id:"test", name:"测试/审查", kw:["测试","审查","检查","调试","review","漏洞"]},
+    {id:"ops", name:"部署/运维", kw:["部署","运维","云","托管","服务器"]}
+  ],
+  agent: [
+    {id:"general", name:"通用智能体", kw:["智能体","agent","助手","工作流","自动化"]},
+    {id:"office", name:"办公自动化", kw:["办公","文档","表格","邮件","会议","流程"]},
+    {id:"growth", name:"营销/电商", kw:["营销","电商","投放","跨境","客服","销售"]},
+    {id:"content", name:"内容创作", kw:["内容","图文","视频","排版","发布","创作"]},
+    {id:"data", name:"数据分析", kw:["数据","分析","报表","洞察","可视化"]},
+    {id:"industry", name:"行业 Agent", kw:["招聘","面试","法律","医疗","金融","教育"]}
+  ],
+  search: [
+    {id:"web", name:"AI 搜索", kw:["搜索","搜索引擎","检索","联网"]},
+    {id:"paper", name:"学术/文献", kw:["学术","文献","论文","研究","期刊"]},
+    {id:"prompt", name:"提示词库", kw:["提示词","prompt","指令","模板"]},
+    {id:"knowledge", name:"知识管理", kw:["知识库","笔记","收藏","整理","第二大脑"]},
+    {id:"research", name:"深度研究", kw:["研究","报告","调研","分析","洞察"]}
+  ],
+  design: [
+    {id:"poster", name:"平面/海报", kw:["海报","平面","设计","模板","排版"]},
+    {id:"ecom", name:"电商/商品图", kw:["电商","商品","主图","详情页","模特","带货"]},
+    {id:"ui", name:"UI/产品设计", kw:["ui","界面","原型","产品","交互","用户体验"]},
+    {id:"wechat", name:"公众号排版", kw:["公众号","图文","排版","布局","编辑器"]},
+    {id:"icon", name:"图标/Logo", kw:["图标","logo","品牌","标志","徽标"]},
+    {id:"space", name:"3D/空间", kw:["3d","空间","建模","室内","建筑"]}
+  ],
+  biz: [
+    {id:"hr", name:"招聘/面试", kw:["招聘","面试","简历","hr","人才"]},
+    {id:"growth", name:"营销/投放", kw:["营销","投放","广告","获客","增长","推广"]},
+    {id:"ecom", name:"电商/跨境", kw:["电商","跨境","商品","店铺","独立站","选品"]},
+    {id:"finance", name:"支付/金融", kw:["支付","金融","收款","结算","发票","财务"]},
+    {id:"crm", name:"销售/CRM", kw:["销售","crm","客户","线索","私域"]},
+    {id:"tools", name:"效率/工具", kw:["链接","短链","表单","数据","二维码"]}
+  ],
+  content: [
+    {id:"detect", name:"AI 检测", kw:["检测","识别","ai率","查重","鉴别"]},
+    {id:"reduce", name:"降 AI/降重", kw:["降ai","降重","去ai","改写","降aigc"]},
+    {id:"audit", name:"审核/合规", kw:["审核","合规","风控","敏感","内容安全"]},
+    {id:"eval", name:"模型评测", kw:["评测","基准","榜单","eval","测试"]}
+  ],
+  trans: [
+    {id:"text", name:"文本翻译", kw:["翻译","文本","语言","多语言"]},
+    {id:"doc", name:"文档翻译", kw:["文档","pdf","文件","排版","word"]},
+    {id:"web", name:"网页/插件", kw:["网页","浏览器","插件","划词","沉浸式"]},
+    {id:"media", name:"视频/字幕", kw:["视频","字幕","配音","会议","同传"]}
+  ],
+  learn: [
+    {id:"course", name:"课程/教程", kw:["课程","教程","学习","培训","网课"]},
+    {id:"community", name:"社区/资讯", kw:["社区","资讯","分享","博客","论坛","公众号"]},
+    {id:"docs", name:"文档/手册", kw:["文档","手册","指南","百科","知识"]},
+    {id:"cert", name:"认证/竞赛", kw:["认证","竞赛","考试","证书","比赛"]}
+  ]
+};
+
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const hue = s => { let h = 0; for (let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 360; return h; };
+const av = name => {
+  const h = hue(name), ch = (name.trim()[0] || "AI").toUpperCase();
+  return `<div class="av" style="background:linear-gradient(135deg,hsl(${h} 85% 72%),hsl(${(h+45)%360} 80% 62%))">${esc(ch)}</div>`;
+};
+const tags = t => (t||[]).map(x => {
+  const cls = x === "国产" ? "cn" : (x === "免费" ? "free" : (x === "有API" ? "api" : ""));
+  return `<span class="t ${cls}">${esc(x)}</span>`;
+}).join("");
+
+function match(it){
+  if (state.cat !== "all" && it.c !== state.cat) return false;
+  const g = it.g || [];
+  if (state.filter === "pick" && !it.pk) return false;
+  if (state.filter === "free" && !g.includes("免费")) return false;
+  if (state.filter === "cn" && !g.includes("国产")) return false;
+  if (state.filter === "intl" && !g.includes("海外")) return false;
+  if (state.filter === "api" && !g.includes("有API")) return false;
+  const hay = (it.n + " " + (it.d || "") + " " + (it.r || "")).toLowerCase();
+  if (state.sub !== "all" && state.cat !== "all"){
+    const def = (SUBS[state.cat] || []).find(s => s.id === state.sub);
+    if (def && !def.kw.some(k => hay.includes(k))) return false;
+  }
+  if (state.q){
+    const q = state.q.toLowerCase();
+    const syn = SYN[q] || [];
+    if (!hay.includes(q) && !syn.some(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function renderCats(){
+  const total = DATA.total;
+  const all = `<button class="t-cat ${state.cat==="all"?"on":""}" data-c="all"><i>⌗</i><span class="n">全部工具</span><span class="c">${total}</span></button>`;
+  document.getElementById("catrow").innerHTML = all + DATA.cats.map(c =>
+    `<button class="t-cat ${state.cat===c.id?"on":""}" data-c="${c.id}" title="${esc(c.desc)}">
+       <i>${esc(c.ico)}</i><span class="n">${esc(c.name)}</span><span class="c">${c.count}</span>
+     </button>`).join("");
+  document.querySelectorAll(".t-cat").forEach(b => b.addEventListener("click", () => {
+    state.cat = b.dataset.c;
+    state.sub = "all";
+    renderCats();
+    renderSubs();
+    renderList();
+  }));
+}
+
+function renderSubs(){
+  const row = document.getElementById("subrow");
+  const defs = SUBS[state.cat] || [];
+  if (state.cat === "all" || !defs.length){ row.hidden = true; row.innerHTML = ""; return; }
+  const pool = DATA.tools.filter(t => t.c === state.cat);
+  const items = [{ id: "all", name: "全部", count: pool.length }];
+  defs.forEach(s => {
+    const count = pool.filter(t => {
+      const hay = (t.n + " " + (t.d || "") + " " + (t.r || "")).toLowerCase();
+      return s.kw.some(k => hay.includes(k));
+    }).length;
+    if (count > 0) items.push({ id: s.id, name: s.name, count: count });
+  });
+  row.hidden = false;
+  row.innerHTML = items.map(s =>
+    `<button class="sub ${state.sub === s.id ? "on" : ""}" data-s="${s.id}">${esc(s.name)}<span class="c">${s.count}</span></button>`
+  ).join("");
+  row.querySelectorAll(".sub").forEach(b => b.addEventListener("click", () => {
+    state.sub = b.dataset.s;
+    renderSubs();
+    renderList();
+  }));
+}
+
+function renderPicks(){
+  const picks = DATA.tools.filter(t => t.pk);
+  document.getElementById("st-pick").textContent = picks.length;
+  document.getElementById("picks").innerHTML = picks.slice(0, 5).map(t => `
+    <a class="pick" href="${esc(t.u)}" target="_blank" rel="noopener nofollow" data-slug="${esc(t.slug || "")}" title="点工具名看详情，点卡片直达官网">
+      <div class="nm">${av(t.n)}<span>${esc(t.n)}</span></div>
+      <div class="why">${esc(t.r || t.d)}</div>
+      <span class="lk">打开 ${esc(t.n)} ↗</span>
+    </a>`).join("");
+}
+
+function renderList(){
+  const list = DATA.tools.filter(match);
+  const cat = DATA.cats.find(c => c.id === state.cat);
+  const sub = state.cat !== "all" ? (SUBS[state.cat] || []).find(s => s.id === state.sub) : null;
+  const title = state.cat === "all" ? "全部工具" : ((cat && cat.name) || "") + (sub ? " · " + sub.name : "");
+  document.getElementById("listTitle").textContent = title;
+  document.getElementById("listCount").textContent = `共 ${list.length} 个` + (sub ? " · 子模块已筛选" : " · 已全部展示");
+  document.getElementById("grid").innerHTML = list.map(t => `
+    <a class="tool" href="${esc(t.u)}" target="_blank" rel="noopener nofollow" data-slug="${esc(t.slug || "")}" title="点工具名看详情，点卡片直达官网">
+      ${t.pk ? '<span class="pk">★</span>' : ""}
+      ${av(t.n)}
+      <div class="bd">
+        <div class="tt">${esc(t.n)}</div>
+        <div class="ds">${esc(t.d)}</div>
+        <div class="tg">${tags(t.g)}</div>
+      </div>
+    </a>`).join("");
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+}
+
+function renderAll(){
+  renderCats(); renderSubs(); renderPicks(); renderList();
+}
+
+/* 工具名点进详情页（给 1400+ 详情页沉淀内链权重）；卡片其余区域仍直达官网 */
+function bindDetailLinks(containerId, selector){
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  box.addEventListener("click", e => {
+    if (!e.target || !e.target.closest) return;
+    const hit = e.target.closest(selector);
+    if (!hit) return;
+    const card = hit.closest("[data-slug]");
+    const slug = card && card.dataset.slug;
+    if (!slug) return;
+    e.preventDefault();
+    window.location.href = "/tool/" + encodeURIComponent(slug);
+  });
+}
+bindDetailLinks("grid", ".tt");
+bindDetailLinks("picks", ".nm");
+
+/* ---------- 版本差异：更新后显示有变化的工具，支持点击跳转 ---------- */
+function diffCount(d){
+  const c = (d && d.counts) || {};
+  return (c.added || 0) + (c.changed || 0) + (c.removed || 0);
+}
+function diffRecords(){
+  if (!DIFF) return [];
+  const list = (DIFF.history || []).slice();
+  const latest = DIFF.latest;
+  if (latest && diffCount(latest) && (!list.length || list[0].generated !== latest.generated)) list.unshift(latest);
+  return list;
+}
+function pickDiffRec(){
+  const list = diffRecords();
+  return list.length ? list[Math.min(diffState.idx, list.length - 1)] : null;
+}
+function diffDateText(d){
+  const s = String((d && (d.generated || d.updated)) || "");
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  return m ? (m[2] + "-" + m[3] + (m[4] ? " " + m[4] + ":" + m[5] : "")) : (d && d.updated) || "—";
+}
+function renderDiffBadge(){
+  const el = document.getElementById("diffBadge");
+  const latest = DIFF && DIFF.latest;
+  const n = diffCount(latest);
+  if (!n){ el.hidden = true; el.textContent = ""; return; }
+  const c = latest.counts, seg = [];
+  if (c.added) seg.push("+" + c.added + " 新增");
+  if (c.changed) seg.push("~" + c.changed + " 变更");
+  if (c.removed) seg.push("-" + c.removed + " 下架");
+  el.textContent = seg.join(" · ");
+  el.hidden = false;
+}
+function renderDiffHistory(){
+  const sel = document.getElementById("diffHistory");
+  const list = diffRecords();
+  sel.innerHTML = list.length
+    ? list.map((d, i) => `<option value="${i}">${esc(diffDateText(d))} · ${d.prev_total || "?"} → ${d.total || "?"}（${diffCount(d)} 项变化）</option>`).join("")
+    : '<option value="0">暂无更新记录</option>';
+  sel.value = String(Math.min(diffState.idx, Math.max(0, list.length - 1)));
+}
+function diffItemHtml(t, kind){
+  const chg = (t.changes || []).map(x => `<span class="di-chg">${esc(x)}</span>`).join("");
+  const cat = t.cat_name ? `<span class="di-cat">${esc(t.cat_name)}</span>` : "";
+  const label = kind === "added" ? "新收录" : (kind === "removed" ? "已下架" : "有更新");
+  const url = esc(t.u || "#");
+  return `<div class="di ${kind === "removed" ? "removed" : ""}">
+      ${av(t.n || "?")}
+      <div class="di-main">
+        <div class="di-title">
+          <a class="di-nm" href="${url}" target="_blank" rel="noopener nofollow" title="打开 ${esc(t.n)} 官网">${esc(t.n)}</a>
+          <div class="di-meta">${cat}<span>${label}</span>${chg}</div>
+        </div>
+        <div class="di-dsrow">
+          <div class="di-ds">${esc(t.d || "")}</div>
+          <div class="di-links">
+            <a href="${url}" target="_blank" rel="noopener nofollow">打开官网 ↗</a>
+            <button class="loc" type="button" data-n="${esc(t.n)}">站内定位 ↘</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+function renderDiff(){
+  const d = pickDiffRec();
+  const dateEl = document.getElementById("diffDate");
+  const sumEl = document.getElementById("diffSummary");
+  const tabs = document.getElementById("diffTabs");
+  const grid = document.getElementById("diffGrid");
+  const latest = DIFF && DIFF.latest;
+  if (!d){
+    dateEl.textContent = "暂无记录";
+    sumEl.textContent = "差异数据尚未生成，工具库下次更新后会自动出现。";
+    tabs.innerHTML = "";
+    grid.innerHTML = '<div class="t-diff-empty">暂无差异数据。点顶部「⟳ 更新工具库」后，这里会列出新增与变化的工具。</div>';
+    return;
+  }
+  const emptyLatest = latest && !diffCount(latest) && d !== latest;
+  dateEl.textContent = diffDateText(d) + (emptyLatest ? "（最近一次有变更）" : "");
+  const c = d.counts || {};
+  sumEl.textContent = `相比上一版 ${d.prev_total || "—"} → ${d.total || "—"} 个工具：新增 ${c.added || 0} · 有变更 ${c.changed || 0} · 下架 ${c.removed || 0}` +
+    (emptyLatest ? `；最近一次检查（${diffDateText(latest)}）无变化` : "");
+  if (!(c[diffState.kind] || 0)) diffState.kind = (DIFF_KINDS.find(x => (c[x.k] || 0)) || DIFF_KINDS[0]).k;
+  tabs.innerHTML = DIFF_KINDS.map(x =>
+    `<button class="t-diff-tab ${diffState.kind === x.k ? "on" : ""}" data-k="${x.k}" type="button">${x.label}<b>${c[x.k] || 0}</b></button>`
+  ).join("");
+  tabs.querySelectorAll(".t-diff-tab").forEach(b => b.addEventListener("click", () => {
+    diffState.kind = b.dataset.k; renderDiff();
+  }));
+  const list = d[diffState.kind] || [];
+  grid.innerHTML = list.length
+    ? list.map(t => diffItemHtml(t, diffState.kind)).join("")
+    : '<div class="t-diff-empty">这一类本次没有变化。</div>';
+  grid.querySelectorAll(".loc").forEach(b => b.addEventListener("click", () => locateTool(b.dataset.n)));
+}
+function locateTool(name){
+  if (!DATA || !name) return;
+  state.cat = "all"; state.sub = "all"; state.filter = "all"; state.q = name;
+  document.getElementById("q").value = name;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.f === "all"));
+  renderCats(); renderSubs(); renderList();
+  document.getElementById("listTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function setDiffOpen(open, scroll){
+  const sec = document.getElementById("diffSec");
+  sec.hidden = !open;
+  document.getElementById("statTotal").setAttribute("aria-expanded", open ? "true" : "false");
+  if (open){
+    renderDiff();
+    if (scroll) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (location.hash !== "#diff") history.replaceState(null, "", "#diff");
+  } else if (location.hash === "#diff"){
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+document.getElementById("statTotal").addEventListener("click", () => {
+  setDiffOpen(document.getElementById("diffSec").hidden, true);
+});
+document.getElementById("diffClose").addEventListener("click", () => setDiffOpen(false));
+document.getElementById("diffHistory").addEventListener("change", e => {
+  diffState.idx = parseInt(e.target.value, 10) || 0;
+  diffState.kind = "added";
+  renderDiff();
+});
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#diff") setDiffOpen(true, true);
+});
+fetch("data/ai-tools-diff.json?ts=" + Date.now(), { cache: "no-store" })
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    DIFF = d;
+    renderDiffBadge();
+    renderDiffHistory();
+    if (location.hash === "#diff") setDiffOpen(true, true);
+  })
+  .catch(() => {});
+
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+  state.filter = b.dataset.f; renderList();
+});
+
+let qTimer = null;
+document.getElementById("q").addEventListener("input", e => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { state.q = e.target.value.trim(); renderList(); }, 160);
+});
+
+const backtop = document.getElementById("backtop");
+window.addEventListener("scroll", () => {
+  backtop.style.display = window.scrollY > 900 ? "block" : "none";
+}, { passive: true });
+backtop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+document.getElementById("lucky").addEventListener("click", () => {
+  const list = DATA.tools.filter(match);
+  if (!list.length) return;
+  const t = list[Math.floor(Math.random() * list.length)];
+  window.open(t.u, "_blank", "noopener");
+});
+
+fetch("data/ai-tools.json", { cache: "no-store" })
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById("st-total").textContent = d.total;
+    document.getElementById("st-cats").textContent = d.cats.length;
+    document.getElementById("st-updated").textContent = d.updated || "—";
+    renderAll();
+  })
+  .catch(() => {
+    document.getElementById("grid").innerHTML = '<div class="t-empty">数据加载失败：直接双击打开（file://）时浏览器会拦截本地 JSON，请在本目录执行 python -m http.server 8000 后访问 http://localhost:8000/</div>';
+  });
+</script>
+<script src="assets/theme.js?v=2"></script>
+</body>
+</html>
+
+
+
+
