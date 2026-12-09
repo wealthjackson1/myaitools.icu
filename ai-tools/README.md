@@ -1,18 +1,31 @@
-# AI 工具库 · 纯静态版
+# AI 工具库 · 前端 + 后端
 
-[myaitools.icu](https://myaitools.icu/ai-tools) 「AI 工具库」页面的前端实现与脱敏后的数据快照。
-只有一个 HTML + 一份 JSON + 三个 CSS，没有框架、没有构建步骤、没有后端依赖，拿来就能改。
+[myaitools.icu](https://myaitools.icu/ai-tools) 「AI 工具库」的实现与脱敏后的数据快照。
+前端是一个 HTML + 一份 JSON + 三个 CSS，没有框架、没有构建步骤；后端是四个 Python 文件，
+负责服务端渲染 1500+ 个详情页和一组只读接口。
 
 - **1488 个工具**，按 14 个场景分类（对话、写作、图像、视频、办公、编程、智能体…）
 - 支持关键词搜索、分类 / 子分类筛选、免费 / 国产 / 海外 / 有 API 标签过滤
 - 数据自带「本次更新新增」diff，页面右上角可以展开看当天变了什么
+- 后端为每条工具、每个分类生成独立的可索引页面，并输出 sitemap / llms.txt
 
 ## 本地跑起来
+
+只看前端（不装依赖）：
 
 ```bash
 cd ai-tools
 python -m http.server 8000
 # 浏览器打开 http://localhost:8000/
+```
+
+连后端一起跑（能访问 `/tool/<slug>`、`/tools/<分类>`、`/api/*`）：
+
+```bash
+cd ai-tools
+pip install -r backend/requirements.txt
+uvicorn backend.app:app --host 127.0.0.1 --port 8080
+# 浏览器打开 http://localhost:8080/
 ```
 
 > 直接双击 `index.html` 打不开数据：`file://` 协议下浏览器会拦掉 fetch 本地 JSON，页面会给出提示。
@@ -34,7 +47,16 @@ ai-tools/
     ├── sanitize.py         # 把线上页面 + 数据清洗成本仓库这套静态文件
     ├── resolve_links.py    # 把第三方导航站 / 分销短链解析回工具官网
     └── link_overrides.json # 解析结果（原链接 → 官网），构建时套用
+
+backend/
+├── app.py            # FastAPI：静态托管 + SEO 路由 + 只读接口
+├── store.py          # 数据层：基线 + 覆盖层合并、原子写
+├── diff.py           # 版本差异，产出 ai-tools-diff.json
+├── pages.py          # 服务端渲染：详情页 / 分类页 / sitemap / llms.txt
+└── README.md         # 部署指南（systemd + nginx）与设计说明
 ```
+
+后端怎么部署、覆盖层怎么用、接口有哪些，见 [backend/README.md](backend/README.md)。
 
 ## 数据结构
 
