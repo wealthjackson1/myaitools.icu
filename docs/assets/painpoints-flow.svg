@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="360 行零成本变现：从需求信号到可执行方案的筛选路径与五阶段打法">
+  <defs>
+    <linearGradient id="ppbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d17"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="ppcard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132033"/>
+      <stop offset="1" stop-color="#0c1422"/>
+    </linearGradient>
+    <linearGradient id="ppacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <marker id="pparrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3f5a72"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="520" fill="url(#ppbg)"/>
+  <text x="60" y="58" fill="#f8fafc" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="800">从「谁在发愁」到「今天能接的一单」</text>
+  <text x="60" y="88" fill="#94a3b8" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14">公开信号进场，三层筛选收窄，最后落到五阶段可执行打法</text>
+
+  <!-- 第一层：信号来源 -->
+  <rect x="60" y="120" width="250" height="176" rx="14" fill="url(#ppcard)" stroke="#1e3a4c"/>
+  <text x="84" y="152" fill="#5eead4" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="700">① 需求信号</text>
+  <text x="84" y="182" fill="#e2e8f0" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14">搜索联想</text>
+  <text x="84" y="208" fill="#e2e8f0" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14">社区提问 / 求助帖</text>
+  <text x="84" y="234" fill="#e2e8f0" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14">行业与招聘信号</text>
+  <text x="84" y="268" fill="#7d8ba6" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12">每条都带来源，可点回原文</text>
+
+  <line x1="318" y1="208" x2="356" y2="208" stroke="#3f5a72" stroke-width="2" marker-end="url(#pparrow)"/>
+
+  <!-- 第二层：三层筛选 -->
+  <rect x="364" y="120" width="356" height="176" rx="14" fill="url(#ppcard)" stroke="#1e3a4c"/>
+  <text x="388" y="152" fill="#5eead4" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="700">② 三层筛选</text>
+  <rect x="388" y="168" width="308" height="34" rx="8" fill="#0f2430" stroke="#2b5f63"/>
+  <text x="402" y="190" fill="#c7f9ee" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="13">主题：获客 / 内容 / 验证 / 效率 / 收款 …</text>
+  <rect x="388" y="210" width="308" height="34" rx="8" fill="#161a33" stroke="#3b3a6b"/>
+  <text x="402" y="232" fill="#d8d2ff" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="13">模式：信息差 / 咨询 / 代做 / 模板 / 社群 …</text>
+  <rect x="388" y="252" width="308" height="34" rx="8" fill="#0f1826" stroke="#26405c"/>
+  <text x="402" y="274" fill="#c2d3e6" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="13">市场：国内 50 / 海外 50</text>
+
+  <line x1="728" y1="208" x2="766" y2="208" stroke="#3f5a72" stroke-width="2" marker-end="url(#pparrow)"/>
+
+  <!-- 第三层：方案卡 -->
+  <rect x="774" y="120" width="366" height="176" rx="14" fill="url(#ppcard)" stroke="#2b4a63"/>
+  <text x="798" y="152" fill="#a78bfa" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="700">③ 方案卡（Top 100）</text>
+  <text x="798" y="182" fill="#e2e8f0" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14">谁在做 · 卖给谁 · 收多少</text>
+  <text x="798" y="208" fill="#e2e8f0" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14">交付物清单 · 获客渠道</text>
+  <text x="798" y="234" fill="#e2e8f0" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14">风险与不建议做的部分</text>
+  <text x="798" y="268" fill="#7d8ba6" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12">不含彩票、投流、买量</text>
+
+  <!-- 五阶段 SOP -->
+  <text x="60" y="352" fill="#f8fafc" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700">每条方案的执行链：五阶段 SOP</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">
+    <rect x="60" y="374" width="196" height="76" rx="12" fill="#0d1a26" stroke="#22475a"/>
+    <text x="80" y="406" fill="#5eead4" font-size="13" font-weight="700">1 准备</text>
+    <text x="80" y="430" fill="#9bb0c9" font-size="12">账号、素材、样例</text>
+
+    <rect x="272" y="374" width="196" height="76" rx="12" fill="#0d1a26" stroke="#22475a"/>
+    <text x="292" y="406" fill="#5eead4" font-size="13" font-weight="700">2 获客</text>
+    <text x="292" y="430" fill="#9bb0c9" font-size="12">平台、话术、内容位</text>
+
+    <rect x="484" y="374" width="196" height="76" rx="12" fill="#0d1a26" stroke="#22475a"/>
+    <text x="504" y="406" fill="#5eead4" font-size="13" font-weight="700">3 成交</text>
+    <text x="504" y="430" fill="#9bb0c9" font-size="12">报价、报价锚点、合同</text>
+
+    <rect x="696" y="374" width="196" height="76" rx="12" fill="#0d1a26" stroke="#22475a"/>
+    <text x="716" y="406" fill="#5eead4" font-size="13" font-weight="700">4 交付</text>
+    <text x="716" y="430" fill="#9bb0c9" font-size="12">交付物、验收标准</text>
+
+    <rect x="908" y="374" width="232" height="76" rx="12" fill="#0d1a26" stroke="#4b3a6b"/>
+    <text x="928" y="406" fill="#a78bfa" font-size="13" font-weight="700">5 复购</text>
+    <text x="928" y="430" fill="#9bb0c9" font-size="12">复购点、涨价路径</text>
+  </g>
+
+  <rect x="60" y="470" width="1080" height="2" fill="url(#ppacc)" opacity="0.35"/>
+  <text x="60" y="500" fill="#7d8ba6" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12">
+    数每天更新：实时信号数 / 覆盖主题 / 高变现潜力条目 / 可落地机会，以及新增·变化·消退·持续四条差异
+  </text>
+</svg>

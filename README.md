@@ -3,15 +3,15 @@
 <img src="docs/assets/hero.svg" alt="AI精品：别再刷 10 个网站了，今天干什么一页给答案" width="100%" />
 
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-myaitools.icu-0d9488?style=for-the-badge)](https://myaitools.icu/)
-[![MODULES](https://img.shields.io/badge/MODULES-12-0f766e?style=for-the-badge)](https://myaitools.icu/static/shots/index.html)
-[![TOOLS](https://img.shields.io/badge/AI%20TOOLS-1517-1f6feb?style=for-the-badge)](https://myaitools.icu/ai-tools)
+[![MODULES](https://img.shields.io/badge/MODULES-14-0f766e?style=for-the-badge)](https://myaitools.icu/static/shots/index.html)
+[![TOOLS](https://img.shields.io/badge/AI%20TOOLS-1518-1f6feb?style=for-the-badge)](https://myaitools.icu/ai-tools)
 [![INDUSTRIES](https://img.shields.io/badge/PULSE-12%20INDUSTRIES-8957e5?style=for-the-badge)](https://myaitools.icu/pulse)
 [![TRENDS](https://img.shields.io/badge/TRENDS-3--TIER%20VERDICT-fbbf24?style=for-the-badge)](https://myaitools.icu/trends)
 [![NO SIGNUP](https://img.shields.io/badge/BROWSE-NO%20SIGNUP-64748b?style=for-the-badge)](https://myaitools.icu/)
 
 <h2>不是又一个 AI 导航，是一张今天就能干活的作战台</h2>
 
-<p><b>12 个前台模块 · 1517 个 AI 工具 · 12 个行业每日情报 · Trends 三层判定 · 115 条蓝海赛道</b><br/>
+<p><b>14 个前台模块 · 1518 个 AI 工具 · 18 个行业情报栏目 · Trends 三层判定 · 100 条零成本方案 · 115 条蓝海赛道</b><br/>
 公开数据、逐条可溯源、无需注册直接看。<br/>
 目标只有一个：把「刷到一条信息」到「今天动手做哪件事」压缩到一次点击。</p>
 
@@ -52,7 +52,8 @@
 | 入口 | 地址 | 用途 |
 |---|---|---|
 | 主站 myaitools.icu | [myaitools.icu](https://myaitools.icu/) | AI 工具、行业情报、选品判定与副业榜单一站式入口 |
-| AI 工具库 | [/ai-tools](https://myaitools.icu/ai-tools) | 1517 个工具，按「今天要干什么」找 |
+| AI 工具库 | [/ai-tools](https://myaitools.icu/ai-tools) | 1518 个工具，按「今天要干什么」找 |
+| 360行零成本变现 | [/painpoints](https://myaitools.icu/painpoints) | 100 个能落地的方案，按人群、步骤、变现模式筛 |
 | AI 副业搞钱榜 | [/hot/](https://myaitools.icu/hot/) | 看位置不看热闹，判断哪条赛道在动 |
 
 ### 从「看到信息」到「今天动手」
@@ -67,48 +68,71 @@
 
 <a id="all-features"></a>
 
-## 全部功能：12 个前台模块
+## 全部功能：14 个前台模块
 
-<img src="docs/assets/modules-map.svg" alt="myaitools.icu 十二个前台模块全景" width="100%" />
+<img src="docs/assets/modules-map.svg" alt="myaitools.icu 十四个前台模块全景" width="100%" />
 
 | # | 模块 | 入口 | 一句话 |
 |---|---|---|---|
-| 1 | **AI 工具库** | [/ai-tools](https://myaitools.icu/ai-tools) | 1517 个工具，14 个场景分类，只指官网 |
+| 1 | **AI 工具库** | [/ai-tools](https://myaitools.icu/ai-tools) | 1518 个工具，14 个场景分类，只指官网 |
 | 2 | **PULSE 行业情报** | [/pulse](https://myaitools.icu/pulse) | 12 个行业 + 6 个周边栏目，日周月年 |
 | 3 | **Trends 选品判定** | [/trends](https://myaitools.icu/trends) | 候选 / 线索 / 非商品三层判定 |
 | 4 | **三张垂直榜单** | [/hot](https://myaitools.icu/hot/) | GitHub / 自媒体 / 副业，看位置不看热闹 |
-| 5 | **蓝海市场挖掘** | [blue.myaitools.icu](https://blue.myaitools.icu/) | 115 条赛道，蓝海分 + 成本 + 净利率 + 建议价 |
-| 6 | **外贸买家作战台** | [customer-dev.myaitools.icu](https://customer-dev.myaitools.icu/) | 线索池、渠道打法、跟进节奏，数据在本机 |
-| 7 | **自媒体工具箱** | [media.myaitools.icu](https://media.myaitools.icu/) | 11 平台链接解析、文案提取、去水印、配音 |
-| 8 | **账户与访客序号** | 页面右下角 | 注册 / 登录 / Pro 兑换码 / 「今天第 N 位」 |
-| 9 | **微信伴侣** | [/wxdump](https://myaitools.icu/wxdump/) | 本机微信通讯录台账，备份恢复、撤回保护 |
-| 10 | **云印打印** | [/ciwei](https://myaitools.icu/ciwei/) | 在线上传文件、自助下单打印 |
-| 11 | **数字名片** | [/about](https://myaitools.icu/about) | 10 年 SRE 的接单页，联系方式一页看全 |
-| 12 | **微信早报** | 首页二维码 | 每天 09:00 推当日精选，免费不用 Token |
+| 5 | **360行零成本变现** | [/painpoints](https://myaitools.icu/painpoints) | 100 个方案，五阶段 SOP + 报价逻辑 + 风险清单 |
+| 6 | **蓝海市场挖掘** | [blue.myaitools.icu](https://blue.myaitools.icu/) | 115 条赛道，蓝海分 + 成本 + 净利率 + 建议价 |
+| 7 | **外贸客户开发** | [customer-dev.myaitools.icu](https://customer-dev.myaitools.icu/) | 线索池、渠道打法、跟进节奏，数据在本机 |
+| 8 | **自媒体工具箱** | [media.myaitools.icu](https://media.myaitools.icu/) | 11 平台链接解析、文案提取、去水印、配音 |
+| 9 | **微信伴侣** | [/wxdump/](https://myaitools.icu/wxdump/) | 本机微信通讯录台账，备份恢复、撤回保护 |
+| 10 | **云印打印** | [/ciwei/](https://myaitools.icu/ciwei/) | 在线上传文件、自助下单打印 |
+| 11 | **AI彩票分析** | [lottery.myaitools.icu](https://lottery.myaitools.icu/) | 只做历史统计与记账复盘，不做预测 |
+| 12 | **IT人必备工具箱** | [tools.myaitools.icu](https://tools.myaitools.icu/) | 运维 / SRE / 开发 30+ 在线小工具，打开即用 |
+| 13 | **AI 助手（内测）** | [/ai-assistant](https://myaitools.icu/ai-assistant) | 接 Dify 的问答入口，基于站内内容回答 |
+| 14 | **微信早报** | 首页二维码 | 每天 09:00 推当日精选，免费不用 Token |
 
-> 另有五套后台（广告位 / CMS / 工具箱 / 运维监控 / 审计日志）不对外开放，统一二次验证。
+> 另有：账户与访客序号（页面右下角，「今天第 N 位」按自然日去重）、功能反馈 [/feedback](https://myaitools.icu/feedback)、站长页 [/about](https://myaitools.icu/about) 可在侧栏直达；五套后台（广告位 / CMS / 工具箱 / 运维监控 / 审计日志）不对外开放，统一 TOTP 二次验证。
 
 ---
 
 ## 1 · AI 工具库：按「今天要干什么」排队
 
-<img src="https://myaitools.icu/static/shots/01-ai-tools.jpg" alt="AI 工具库首页实拍：1517 个工具、14 个场景分类" width="100%" />
+<img src="https://myaitools.icu/static/shots/01-ai-tools.jpg" alt="AI 工具库首页实拍：1518 个工具、14 个场景分类" width="100%" />
 
-1517 条工具先分 14 个场景：对话、写作、图像、视频、声音、办公、编程、智能体、搜索、设计、搞钱、合规、翻译、学习。首页按场景 + 快捷筛选（免费、国产、海外、有 API）收窄，不用在瀑布流里翻。
+1518 条工具先分 14 个场景：对话、写作、图像、视频、声音、办公、编程、智能体、搜索、设计、搞钱、合规、翻译、学习。首页按场景 + 快捷筛选（免费、国产、海外、有 API）收窄，不用在瀑布流里翻。
 
 <img src="docs/assets/tools-grid.svg" alt="14 个场景分类与工具详情页字段" width="100%" />
 
 单条字段固定：**解决什么 / 谁适合先用 / 上手难度 / 免费额度 / 是否国产 / 有无 API / 为什么留它**。链接只指官方入口，去掉推广参数和中转页。
 
+![工具详情页：为什么收录、常见用途、同类工具](docs/assets/15-tool-detail.jpg)
+
+<p align="center"><sub>1518 个工具详情页 + 14 个分类页，各自独立 URL 与 TDK，长尾词直接落在这些页上</sub></p>
+
 <img src="https://myaitools.icu/static/shots/13-category.jpg" alt="写作文案分类页实拍" width="100%" />
 
-<p align="center"><sub>分类页示例：写作 98 个工具，标题与描述各自独立，能被搜索到</sub></p>
+<p align="center"><sub>分类页示例：写作 97 个工具，标题与描述各自独立，能被搜索到</sub></p>
 
-想直接看实现：**[`ai-tools/`](ai-tools/)** 是这一页的纯静态版——1488 条已脱敏数据 + 一个 HTML + 三个 CSS，原生 JS 无构建，`python -m http.server` 就能跑；推广参数、邀请码、分销短链的清洗规则也一并公开。
+想直接看实现：**[`ai-tools/`](ai-tools/)** 是这一页的纯静态版——一个 HTML + 三个 CSS + 一份数据快照，原生 JS 无构建，`python -m http.server` 就能跑。快照保留 1488 条（线上 1518 条，剔除 23 条无法确认官网的中转链接，其余做了推广参数清洗），清洗规则与解析脚本一并公开。
 
 ---
 
-## 2 · PULSE：12 个行业的每日情报
+## 2 · 360行零成本变现：把「今天做啥能赚钱」拆成 100 个方案
+
+![360行零成本变现页面实拍：每天的主题信号与 Top 100 方案](docs/assets/14-painpoints.jpg)
+
+页面每天从公开搜索联想、社区提问、行业信号里找「谁在为哪件事发愁」，按国内 / 海外 × 20 类人群归类，
+每条都写清楚来源，不编造统计数字。头部直接给出当天规模：实时信号数、覆盖主题、高变现潜力条目、可落地机会，
+以及「新增 / 变化 / 消退 / 持续」的差异条数——能看出哪类需求在升温。
+
+![360 行零成本变现的筛选与方案字段](docs/assets/painpoints-flow.svg)
+
+- **Top 100 方案**：每条按「准备 → 获客 → 成交 → 交付 → 复购」五阶段拆开，给交付物、报价区间、获客渠道和风险清单；
+- **三层筛选**：先选主题（获客与流量、内容生产、需求验证、效率自动化、合规收款…），
+  再选变现模式（信息差 / 咨询诊断 / 工具自动化 / 服务代做 / 模板资料 / 流量联盟 / 社群订阅），最后按市场收窄；
+- **不含彩票、投流、买量**：只收录「零成本起步」的活，做不成的部分明确写出来。
+
+---
+
+## 3 · PULSE：12 个行业的每日情报
 
 <img src="https://myaitools.icu/static/shots/02-pulse.jpg" alt="PULSE 行业情报首页实拍" width="100%" />
 
@@ -118,7 +142,7 @@
 
 ---
 
-## 3 · Trends：判定是显式的，所以你能反驳它
+## 4 · Trends：判定是显式的，所以你能反驳它
 
 <img src="https://myaitools.icu/static/shots/03-trends.jpg" alt="Trends 选品页实拍：结论卡、数据质量、全部信号" width="100%" />
 
@@ -132,7 +156,7 @@
 
 ---
 
-## 4 · 三张榜单：看位置，不看热闹
+## 5 · 三张榜单：看位置，不看热闹
 
 <img src="https://myaitools.icu/static/shots/04-hot-github.jpg" alt="GitHub 热榜实拍" width="100%" />
 
@@ -146,7 +170,7 @@ GitHub 榜看的是**新增 Star、进出榜、模块分布**：当天新增 5.9
 
 ---
 
-## 5 · 蓝海市场挖掘：不止「在搜什么」，还算「能不能赚钱」
+## 6 · 蓝海市场挖掘：不止「在搜什么」，还算「能不能赚钱」
 
 <img src="https://myaitools.icu/static/shots/08-blue.jpg" alt="TrendBlue 蓝海选品雷达实拍" width="100%" />
 
@@ -156,7 +180,7 @@ GitHub 榜看的是**新增 Star、进出榜、模块分布**：当天新增 5.9
 
 ---
 
-## 6 · 外贸买家作战台：把「跟进」做成流程，不是记在脑子里
+## 7 · 外贸买家作战台：把「跟进」做成流程，不是记在脑子里
 
 <img src="https://myaitools.icu/static/shots/09-trade.jpg" alt="外贸买家作战台实拍" width="100%" />
 
@@ -166,7 +190,7 @@ GitHub 榜看的是**新增 Star、进出榜、模块分布**：当天新增 5.9
 
 ---
 
-## 7 · 自媒体工具箱：把链接变成可用的素材
+## 8 · 自媒体工具箱：把链接变成可用的素材
 
 <img src="https://myaitools.icu/static/shots/07-toolbox.jpg" alt="自媒体工具箱实拍" width="100%" />
 
@@ -176,7 +200,7 @@ GitHub 榜看的是**新增 Star、进出榜、模块分布**：当天新增 5.9
 
 ---
 
-## 8 · 微信伴侣：装在自己电脑上的通讯录台账
+## 9 · 微信伴侣：装在自己电脑上的通讯录台账
 
 <img src="https://myaitools.icu/static/shots/11-wxdump.jpg" alt="微信伴侣实拍" width="100%" />
 
@@ -184,7 +208,7 @@ GitHub 榜看的是**新增 Star、进出榜、模块分布**：当天新增 5.9
 
 ---
 
-## 9 · 云印打印：上传就能下单
+## 10 · 云印打印：上传就能下单
 
 <img src="https://myaitools.icu/static/shots/10-ciwei.jpg" alt="云印打印移动端实拍" width="360" />
 
@@ -192,7 +216,7 @@ GitHub 榜看的是**新增 Star、进出榜、模块分布**：当天新增 5.9
 
 ---
 
-## 10 · 数字名片：一页说清「我是谁、能接什么活」
+## 11 · 数字名片：一页说清「我是谁、能接什么活」
 
 <img src="https://myaitools.icu/static/shots/12-about.jpg" alt="关于我页面实拍" width="100%" />
 
@@ -202,7 +226,7 @@ GitHub 榜看的是**新增 Star、进出榜、模块分布**：当天新增 5.9
 
 ---
 
-## 11 · 早报与账户：唯一能把访客变留存的入口
+## 12 · 早报与账户：唯一能把访客变留存的入口
 
 <img src="docs/assets/mobile-auth.svg" alt="移动端访客序号与注册登录界面示意" width="420" />
 
@@ -210,7 +234,7 @@ GitHub 榜看的是**新增 Star、进出榜、模块分布**：当天新增 5.9
 
 ---
 
-## 12 · 背后那五套系统（不开放，但决定这站能不能长期活着）
+## 13 · 背后那五套系统（不开放，但决定这站能不能长期活着）
 
 <img src="docs/assets/console.svg" alt="五套后台系统：广告位、CMS、工具箱、运维监控、审计日志" width="100%" />
 
@@ -301,7 +325,7 @@ flowchart LR
 
 ### 4. 一个人也能维护的工程标准
 
-12 个前台模块 + 5 套后台，靠审计日志、二次验证、原子写本地 JSON、接口缓存指纹失效撑起来。不是 demo，是每天在跑的站。
+14 个前台模块 + 5 套后台，靠审计日志、二次验证、原子写本地 JSON、接口缓存指纹失效撑起来。不是 demo，是每天在跑的站。
 
 ### 5. 性能不含水分
 
@@ -314,8 +338,9 @@ FastAPI + 原生 JavaScript，无前端框架、无构建步骤。首屏数据�
 1. **看结论**：[/trends](https://myaitools.icu/trends) 打开，先切到「周」，读第一张结论卡；
 2. **验来源**：随便点一条信号，看原始值、快照时间、来源链接是否站得住；
 3. **找工具**：回 [/ai-tools](https://myaitools.icu/ai-tools)，按「今天要干什么」选一类，直达官网；
-4. **算利润**：[blue.myaitools.icu](https://blue.myaitools.icu/) 挑一条赛道，看净利率和建议价；
-5. **订阅**：扫首页二维码，每天 09:00 收当日精选。
+4. **挑方案**：[/painpoints](https://myaitools.icu/painpoints) 按自己能提供的交付物筛一遍，先做一条能收钱的；
+5. **算利润**：[blue.myaitools.icu](https://blue.myaitools.icu/) 挑一条赛道，看净利率和建议价；
+6. **订阅**：扫首页二维码，每天 09:00 收当日精选。
 
 ---
 
@@ -344,7 +369,7 @@ FastAPI + 原生 JavaScript，无前端框架、无构建步骤。首屏数据�
 
 ## Roadmap
 
-- [x] AI 工具库 1517 个，14 个场景 + 分类页 + 详情页
+- [x] AI 工具库 1518 个，14 个场景 + 14 个分类页 + 1518 个详情页
 - [x] PULSE 12 个行业每日情报 + 微信早报
 - [x] Trends 选品判定，三层分类 + 全量保留
 - [x] 三张垂直榜单（GitHub / 自媒体 / 副业）
